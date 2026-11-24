@@ -6,9 +6,19 @@
 import SwiftUI
 
 extension View {
-    /// Black navigation bar controls (back chevron, bar buttons, inline title).
+    /// Navigation bar controls follow the device appearance.
+    /// Light uses the dark title color. Dark uses the light title color.
     func blackNavigationBarStyle() -> some View {
-        tint(.black)
-            .toolbarColorScheme(.light, for: .navigationBar)
+        modifier(BlackNavigationBarStyle())
+    }
+}
+
+private struct BlackNavigationBarStyle: ViewModifier {
+    @Environment(\.colorScheme) private var colorScheme
+
+    func body(content: Content) -> some View {
+        content
+            .tint(Color.NavigationBar.title)
+            .toolbarColorScheme(colorScheme, for: .navigationBar)
     }
 }

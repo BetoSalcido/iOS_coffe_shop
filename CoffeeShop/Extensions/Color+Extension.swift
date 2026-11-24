@@ -33,6 +33,9 @@ extension Color {
         )
     }
     
+    enum NavigationBar {
+        static let title = Color("NavigationBarTitle")
+    }
     
     enum Buttons {
         static let active = Color("ActiveButton")
@@ -101,5 +104,42 @@ extension Color {
         static let removeChipIcon = Color("PaymentRemoveChipIcon")
         static let removeConfirm = Color("PaymentRemoveConfirm")
         static let removeCancelText = Color("PaymentRemoveCancelText")
+    }
+
+    /// Delivery Address frames (light and dark).
+    enum Delivery {
+        static let background = Color("DeliveryBackground")
+        static let title = Color("DeliveryTitle")
+        static let subtitle = Color("DeliverySubtitle")
+        static let brand = Color("DeliveryBrand")
+        static let button = Color("DeliveryButton")
+        static let buttonText = Color("DeliveryButtonText")
+        static let searchFill = Color("DeliverySearchFill")
+        static let searchBorder = Color("DeliverySearchBorder")
+        static let placeholder = Color("DeliveryPlaceholder")
+        static let selectedFill = Color("DeliverySelectedFill")
+        static let selectedBorder = Color("DeliverySelectedBorder")
+        static let card = Color("DeliveryCard")
+        static let cardBorder = Color("DeliveryCardBorder")
+        static let selectedIconFill = Color("DeliverySelectedIconFill")
+        static let iconFill = Color("DeliveryIconFill")
+        static let emptyFill = Color("DeliveryEmptyFill")
+        static let mapChip = Color("DeliveryMapChip")
+        static let nav = Color("DeliveryNav")
+        static let formTitle = Color("DeliveryFormTitle")
+        static let formSubtitle = Color("DeliveryFormSubtitle")
+        static let formField = Color("DeliveryFormField")
+        static let formFieldBorder = Color("DeliveryFormFieldBorder")
+        static let formFieldText = Color("DeliveryFormFieldText")
+        static let formPlaceholder = Color("DeliveryFormPlaceholder")
+        static let formButton = Color("DeliveryFormButton")
+        static let formButtonEnd = Color("DeliveryFormButtonEnd")
+        static let formButtonText = Color("DeliveryFormButtonText")
+        static let formChip = Color("DeliveryFormChip")
+        static let formCard = Color("DeliveryFormCard")
+        static let formCardBorder = Color("DeliveryFormCardBorder")
+        static let formIconFill = Color("DeliveryFormIconFill")
+        static let searchBackground = Color("DeliverySearchBackground")
+        static let searchText = Color("DeliverySearchTitle")
     }
 }

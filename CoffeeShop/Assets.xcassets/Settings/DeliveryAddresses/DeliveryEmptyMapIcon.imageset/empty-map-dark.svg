@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="SVG">
+<g id="Vector">
+<path d="M8 16L24 8L40 16L56 8V48L40 56L24 48L8 56V16" fill="#F59E6C" fill-opacity="0.08"/>
+<path d="M8 16L24 8L40 16L56 8V48L40 56L24 48L8 56V16" stroke="#F59E6C" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path id="Vector_2" d="M24 8V48" stroke="#F59E6C" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+<path id="Vector_3" d="M40 16V56" stroke="#F59E6C" stroke-width="4.66667" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

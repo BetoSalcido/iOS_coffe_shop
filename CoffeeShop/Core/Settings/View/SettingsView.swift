@@ -115,8 +115,12 @@ struct SettingsView: View {
     }
 }
 
-#Preview {
-    NavigationStack {
-        SettingsView(serviceProvider: AppServiceProvider.live)
-    }
+#Preview("Light") {
+    SettingsView(serviceProvider: AppServiceProvider.live)
 }
+
+#Preview("Dark") {
+    SettingsView(serviceProvider: AppServiceProvider.live)
+        .preferredColorScheme(.dark)
+}
+    

@@ -9,15 +9,26 @@ struct DeliveryAddressesView: View {
     @State private var viewModel = DeliveryAddressesViewModel()
 
     var body: some View {
-        Text("Delivery Addresses")
-            .navigationTitle("Delivery Addresses")
-            .navigationBarTitleDisplayMode(.inline)
-            .blackNavigationBarStyle()
+        Group {
+            DeliveryHeaderView()
+        }
+        .navigationTitle("Delivery Addresses")
+        .navigationBarTitleDisplayMode(.inline)
+        .blackNavigationBarStyle()
+        
     }
 }
 
-#Preview {
+#Preview("Light") {
     NavigationStack {
         DeliveryAddressesView()
     }
+    .preferredColorScheme(.light)
+}
+
+#Preview("Dark") {
+    NavigationStack {
+        DeliveryAddressesView()
+    }
+    .preferredColorScheme(.dark)
 }

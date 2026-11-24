@@ -2,7 +2,7 @@
 
 Persistent project state for agents. Read at the start of a task; update when a decision or status changes. Keep entries short and current, and delete what is no longer true.
 
-Last reviewed: 2026-11-10
+Last reviewed: 2026-11-17
 
 ## Decisions
 
@@ -18,6 +18,7 @@ Last reviewed: 2026-11-10
 - Payment methods uses one `LoadState`: `loading`, `refreshing`, `failed`, `refreshFailed`, `loaded`. Returning from `PaymentMethodFormView` uses `refreshing`, so an existing list stays on screen. Add and edit share that screen through `formRoute: PaymentMethodFormMode`. Edit prefills name, expiry, and default, and shows `brand` + `last4`. A new number replaces them and then requires a CVV. `updatePaymentMethod` writes the same columns as add.
 - Commits use Conventional Commits from 2026-11-02 on (see "Commits" in `AGENTS.md`). Earlier history uses plain sentences; do not rewrite it.
 - New features follow `.cursor/skills/feature-creation-skill/SKILL.md`. A screen starts from a Figma frame URL (`get_design_context`); the response is a visual reference, not code to paste. Fill **Feature notes** there when a decision is feature-specific and not yet a permanent rule.
+- Delivery Address assets live in `Assets.xcassets/Settings/DeliveryAddresses/`. Colors are `Color.Delivery` with a light and a dark value, same pattern as `Color.Payment`. The list screen and the add-address form use different palettes. Tab-bar icons stay on the existing tab assets.
 
 ## Feature status
 
@@ -31,7 +32,8 @@ Last reviewed: 2026-11-10
 | Order (cart) | `OrderService` | None | UI done. `handlePlaceOrder` is a TODO. `002_orders.sql` exists but is not wired. |
 | Settings | `SettingsService` | None | Done |
 | Checkout | None | None | Placeholder, not reachable from navigation |
-| Edit Profile, Order History, Delivery Addresses, Promos, Help Center | None | None | Placeholder views with empty view models |
+| Edit Profile, Order History, Promos, Help Center | None | None | Placeholder views with empty view models |
+| Delivery Addresses | None | None | Placeholder. Icons, map image, and `Color.Delivery` tokens are in the catalog (light and dark). |
 
 ## Known gaps
 
