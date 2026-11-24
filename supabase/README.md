@@ -17,6 +17,8 @@ SQL migrations for the iOS app.
 | 8 | `008_user_favorites.sql` | auth + catalog | `user_favorites` table (coffee IDs per user) |
 | 9 | `009_payment_methods.sql` | auth | Saved cards (`brand` + `last4` only; never PAN/CVV) |
 | 10 | `010_payment_methods_seed.sql` | auth + 009 | Demo cards for a signed-in user (replace email) |
+| 11 | `011_delivery_addresses.sql` | auth | Saved delivery addresses (`is_default`, one per user) |
+| 12 | `012_delivery_addresses_seed.sql` | auth + 011 | Demo addresses for a signed-in user (replace email) |
 
 **Auth in Supabase:** you do **not** create `auth.users` manually. Supabase Auth creates it when the project is created. You only add **`public.profiles`** for app data (name, `is_pro`, etc.).
 
@@ -244,6 +246,54 @@ Inserts 3 cards (same IDs as `DeveloperPreview`):
 
 Then in the app use `AppServiceProvider.liveWithSupabase()` and open **Payment Methods** while logged in.
 
+## Delivery addresses
+
+Authenticated users save destinations in `public.delivery_addresses`.
+
+| Column | Purpose |
+|--------|---------|
+| `label` | Short name, such as Home or Office |
+| `category` | `home` / `office` / `parents` / `family` |
+| `street` | Primary address line |
+| `details` | Apartment, floor, or notes. Empty string when unused |
+| `latitude` / `longitude` | Optional map pin. Both are set, or both are null |
+| `is_default` | At most one default per user (unique partial index) |
+
+### PostgREST
+
+```
+GET    /rest/v1/delivery_addresses?select=id,label,category,street,details,latitude,longitude,is_default&user_id=eq.{user_uuid}&order=is_default.desc,created_at.desc
+POST   /rest/v1/delivery_addresses
+       { "user_id", "label", "category", "street", "details", "latitude", "longitude", "is_default" }
+PATCH  /rest/v1/delivery_addresses?user_id=eq.{user_uuid}&is_default=eq.true
+       { "is_default": false }   -- clear current default before setting a new one
+PATCH  /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
+       { "is_default": true }
+PATCH  /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
+       { "label", "category", "street", "details", "latitude", "longitude", "is_default" }
+DELETE /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
+```
+
+Run **`011_delivery_addresses.sql`** in the SQL Editor (requires sign-in for RLS).
+
+### Seed demo addresses (`012_delivery_addresses_seed.sql`)
+
+Because `user_id` must exist in `auth.users`, seed **after** you sign up in the app:
+
+1. Open **Authentication → Users** and copy your email.
+2. Open `012_delivery_addresses_seed.sql`, replace `YOUR_EMAIL@example.com` with that email.
+3. SQL Editor → paste → **Run**.
+
+Inserts 3 addresses (same IDs as `DeveloperPreview`):
+
+| Label | Category | Default |
+|-------|----------|---------|
+| Home | home | yes |
+| Office | office | no |
+| Parents | parents | no |
+
+Then in the app use `AppServiceProvider.liveWithSupabase()` while logged in. The list UI is not built yet; the remote service is `RemoteDeliveryAddressesService`.
+
 ## 5. Orders (next)
 
 Run `002_orders.sql` and wire `OrderService` to PostgREST.
@@ -257,6 +307,7 @@ Run `002_orders.sql` and wire `OrderService` to PostgREST.
 | `coffees` | SELECT | SELECT |
 | `user_favorites` | — | own rows only |
 | `payment_methods` | — | own rows only |
+| `delivery_addresses` | — | own rows only |
 | `orders` | — | own rows only |
 | `order_items` | — | own orders only |
 

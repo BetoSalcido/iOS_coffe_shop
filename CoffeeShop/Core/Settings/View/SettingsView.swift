@@ -82,7 +82,7 @@ struct SettingsView: View {
         case .orderHistory:
             OrderHistoryView()
         case .deliveryAddresses:
-            DeliveryAddressesView()
+            DeliveryAddressesView(service: serviceProvider.deliveryAddresses)
         case .promos:
             PromosView()
         case .helpCenter:

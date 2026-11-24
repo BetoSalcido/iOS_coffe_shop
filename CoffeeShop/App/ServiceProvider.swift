@@ -14,6 +14,7 @@ protocol ServiceProvider: AnyObject {
     var settings: any SettingsProviding { get }
     var auth: any AuthProviding { get }
     var paymentMethods: any PaymentMethodsProviding { get }
+    var deliveryAddresses: any DeliveryAddressesProviding { get }
 }
 
 final class AppServiceProvider: ServiceProvider {
@@ -25,6 +26,8 @@ final class AppServiceProvider: ServiceProvider {
     let settings: any SettingsProviding
     let auth: any AuthProviding
     let paymentMethods: any PaymentMethodsProviding
+    let deliveryAddresses: any DeliveryAddressesProviding
+
     init(
         catalog: any CoffeeCatalogProviding = CoffeeCatalogService(),
         coffeeDetails: any CoffeeDetailsProviding = CoffeeDetailsService(),
@@ -33,7 +36,8 @@ final class AppServiceProvider: ServiceProvider {
         settings: any SettingsProviding = SettingsService(),
         sessionStore: any SessionStoring = KeychainSessionStore(),
         auth: (any AuthProviding)? = nil,
-        paymentMethods: (any PaymentMethodsProviding)? = nil
+        paymentMethods: (any PaymentMethodsProviding)? = nil,
+        deliveryAddresses: (any DeliveryAddressesProviding)? = nil
     ) {
         self.catalog = catalog
         self.coffeeDetails = coffeeDetails
@@ -42,6 +46,7 @@ final class AppServiceProvider: ServiceProvider {
         self.settings = settings
         self.auth = auth ?? AuthService(sessionStore: sessionStore)
         self.paymentMethods = paymentMethods ?? PaymentMethodsService()
+        self.deliveryAddresses = deliveryAddresses ?? DeliveryAddressesService()
     }
 
     static let live = AppServiceProvider()
@@ -57,6 +62,7 @@ final class AppServiceProvider: ServiceProvider {
         let coffeeDetails = RemoteCoffeeDetailsService(network: apiNetwork)
         let favorites = RemoteFavoritesService(network: apiNetwork, sessionStore: sessionStore)
         let paymentMethods = RemotePaymentMethodsService(network: apiNetwork, sessionStore: sessionStore)
+        let deliveryAddresses = RemoteDeliveryAddressesService(network: apiNetwork, sessionStore: sessionStore)
 
         return AppServiceProvider(
             catalog: catalog,
@@ -64,7 +70,8 @@ final class AppServiceProvider: ServiceProvider {
             favorites: favorites,
             sessionStore: sessionStore,
             auth: auth,
-            paymentMethods: paymentMethods
+            paymentMethods: paymentMethods,
+            deliveryAddresses: deliveryAddresses
         )
     }
 }
