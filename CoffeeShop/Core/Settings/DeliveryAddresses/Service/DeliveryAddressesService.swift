@@ -10,7 +10,7 @@ final class DeliveryAddressesService: DeliveryAddressesProviding {
 
     private var addresses: [DeliveryAddress]
 
-    init(addresses: [DeliveryAddress] = DeveloperPreview().deliveryAddresses) {
+    init(addresses: [DeliveryAddress] = DeveloperPreview().emptyDeliveryAddresses) {
         self.addresses = addresses
     }
 

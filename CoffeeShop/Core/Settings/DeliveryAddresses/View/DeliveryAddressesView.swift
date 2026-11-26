@@ -6,29 +6,58 @@
 import SwiftUI
 
 struct DeliveryAddressesView: View {
-    @State private var viewModel = DeliveryAddressesViewModel()
+    @State private var viewModel: DeliveryAddressesViewModel
+
+    init(service: any DeliveryAddressesProviding) {
+        _viewModel = State(wrappedValue: DeliveryAddressesViewModel(service: service))
+    }
 
     var body: some View {
         Group {
-            DeliveryHeaderView()
+            switch viewModel.loadState {
+            case .loading:
+                InlineLoadingView(message: "Loading Delivery Addresses…")
+            case .refreshing where viewModel.addresses.isEmpty:
+                InlineLoadingView(message: "Loading Delivery Addresses…")
+            case .failed(let string), .refreshFailed(let string):
+                InlineErrorView(
+                    title: "Couldn't load addresses",
+                    message: string,
+                    onRetry: { viewModel.handleRetryLoad() }
+                )
+            case .loaded where viewModel.addresses.isEmpty:
+                DeliveryEmptyStateView {
+                    viewModel.handleEmtpyState()
+                }
+            case .loaded, .refreshing:
+                detailContent(viewModel.addresses)
+            }
+            
         }
         .navigationTitle("Delivery Addresses")
         .navigationBarTitleDisplayMode(.inline)
         .blackNavigationBarStyle()
         
     }
+    
+    @ViewBuilder
+    private func detailContent(_ deliveryAddress: [DeliveryAddress]) -> some View {
+        ScrollView {
+            
+        }
+    }
 }
 
 #Preview("Light") {
     NavigationStack {
-        DeliveryAddressesView()
+        DeliveryAddressesView(service: AppServiceProvider.live.deliveryAddresses)
     }
     .preferredColorScheme(.light)
 }
 
 #Preview("Dark") {
     NavigationStack {
-        DeliveryAddressesView()
+        DeliveryAddressesView(service: AppServiceProvider.live.deliveryAddresses)
     }
     .preferredColorScheme(.dark)
 }
