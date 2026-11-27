@@ -13,13 +13,14 @@ Last reviewed: 2026-11-24
 - Favorites store coffee IDs only. The app fetches the coffee rows separately with `id=in.(...)`.
 - Payment methods store `brand` + `last4` only. Add-card limits live in `CardFormLimit` (ISO/IEC 7812 length + Luhn, brand lengths, CVV 3 or Amex 4, expiry through the end of MM/YY). The name field keeps letters and spaces only.
 - `AppTextField` (`Components/`) is the shared text field for names and other typed input. `sanitize` is optional and runs before the keystroke appears. The payment method form is the only caller. It passes `Color.Payment` for the caret and placeholder; the border and icons stay on the form. Login and sign-up still use `IconTextField`.
+- `AppButton` (`Components/`) is the shared full-width button. The screen passes SwiftUI `Color` and `Font`. `color` tints the title and icon, `background` fills the bar, and `borderColor` is an optional stroke. `iconName` is an asset name, or `nil` for text only. The fill sits inside the label so the whole bar receives the tap.
 - Delete confirmation is `PaymentMethodRemoveAlertView`, opened from Delete Payment Method with `.sheet(isPresented:)`. `showsRemoveConfirmation` is a settable `var` so the view can pass `$viewModel.showsRemoveConfirmation`. An `.overlay` cannot cover the navigation bar. Copy matches the Figma dialog (Spanish). Confirm calls `deletePaymentMethod` and then leaves the form so the list refreshes. The dialog names the saved card, not a number typed into the form.
 - Coffee images are public HTTPS URLs loaded with Kingfisher, not asset names.
 - Payment methods uses one `LoadState`: `loading`, `refreshing`, `failed`, `refreshFailed`, `loaded`. Returning from `PaymentMethodFormView` uses `refreshing`, so an existing list stays on screen. Add and edit share that screen through `formRoute: PaymentMethodFormMode`. Edit prefills name, expiry, and default, and shows `brand` + `last4`. A new number replaces them and then requires a CVV. `updatePaymentMethod` writes the same columns as add.
 - Commits use Conventional Commits from 2026-11-02 on (see "Commits" in `AGENTS.md`). Earlier history uses plain sentences; do not rewrite it.
 - New features follow `.cursor/skills/feature-creation-skill/SKILL.md`. A screen starts from a Figma frame URL (`get_design_context`); the response is a visual reference, not code to paste. Fill **Feature notes** there when a decision is feature-specific and not yet a permanent rule.
 - Delivery Address assets live in `Assets.xcassets/Settings/DeliveryAddresses/`. Colors are `Color.Delivery` with a light and a dark value, same pattern as `Color.Payment`. The list screen and the add-address form use different palettes. Tab-bar icons stay on the existing tab assets.
-- Delivery addresses store `label`, `category` (`home`, `office`, `parents`, `family`), `street`, `details`, optional coordinates, and `is_default`. At most one default per user. `live` uses `DeliveryAddressesService`. `liveWithSupabase()` uses `RemoteDeliveryAddressesService`. The list and form UI are not built.
+- Delivery addresses store `label`, `category` (`home`, `office`, `parents`, `family`), `street`, `details`, optional coordinates, and `is_default`. At most one default per user. `live` uses `DeliveryAddressesService`. `liveWithSupabase()` uses `RemoteDeliveryAddressesService`. The list and empty state are on screen. The add and edit form is not built.
 
 ## Feature status
 
@@ -34,7 +35,7 @@ Last reviewed: 2026-11-24
 | Settings | `SettingsService` | None | Done |
 | Checkout | None | None | Placeholder, not reachable from navigation |
 | Edit Profile, Order History, Promos, Help Center | None | None | Placeholder views with empty view models |
-| Delivery Addresses | `DeliveryAddressesService` | `RemoteDeliveryAddressesService` | Header only. Add, edit, delete, and default exist on the service. |
+| Delivery Addresses | `DeliveryAddressesService` | `RemoteDeliveryAddressesService` | List, empty state, and default selection. Add and edit form is not built. |
 
 ## Known gaps
 

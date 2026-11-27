@@ -6,7 +6,7 @@ Coffee Shop is a SwiftUI app organized as **MVVM** with constructor injection. `
 CoffeeShop/
   App/                  CoffeeShopApp, RootView, ServiceProvider
   Core/<Feature>/       Model, Service, ViewModel, View
-  Components/           Shared views (loading, error, fields)
+  Components/           Shared views (loading, error, fields, buttons)
   Networking/           HTTP client, routers, DTOs
   PreviewSupport/       DeveloperPreview fixtures
   Extensions/
@@ -389,4 +389,6 @@ Every screen view has a `#Preview`. Rules:
 | `HelpCenterView` | `NavigationStack` |
 | `CheckoutView` | Bare view. Not wired into navigation yet |
 
-Shared pieces (`InlineLoadingView`, `InlineErrorView`, `IconTextField`, `RemoteCoffeeImage`, catalog cards, order rows, settings rows) have their own previews and should keep them when their layout changes.
+Shared pieces (`InlineLoadingView`, `InlineErrorView`, `IconTextField`, `AppTextField`, `AppButton`, `RemoteCoffeeImage`, catalog cards, order rows, settings rows) have their own previews and should keep them when their layout changes.
+
+`AppButton` is the full-width title button. The screen passes `Color` tokens for the title, the fill, and an optional stroke, plus an asset name when the button has an icon. The fill stays inside the label so the whole bar is tappable. `AppTextField` remains the shared typed-input field; it does not draw its own border.

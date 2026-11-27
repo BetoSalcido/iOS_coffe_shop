@@ -56,6 +56,14 @@ struct DeliveryAddressesView: View {
             }
             .padding(.top)
         }
+        
+        AppButton(iconName: "DeliveryAddPinIcon",
+                  title: "Add New Address",
+                  color: Color.Delivery.formButtonText,
+                  background: Color.Delivery.button,
+                  onTap: {})
+        .padding(.horizontal)
+        .padding(.bottom, 20)
     }
 }
 

@@ -22,7 +22,7 @@ iOS app for ordering coffee and getting it delivered (e.g. Uber Eats, Didi Food)
 ```
 CoffeeShop/App/              CoffeeShopApp, RootView, ServiceProvider (composition root)
 CoffeeShop/Core/<Feature>/   Model/ Service/ ViewModel/ View/
-CoffeeShop/Components/       Shared views (InlineLoadingView, InlineErrorView, IconTextField…)
+CoffeeShop/Components/       Shared views (InlineLoadingView, InlineErrorView, AppTextField, AppButton…)
 CoffeeShop/Networking/       Client, routers, DTOs, APIConfig
 CoffeeShop/PreviewSupport/   DeveloperPreview fixtures
 supabase/migrations/         Numbered SQL migrations (000…)
@@ -161,7 +161,7 @@ Only needed when a task starts from a Figma design. Everything else works withou
 ### Mapping to the codebase
 
 - Colors: use the named tokens in `Extensions/Color+Extension.swift` (`Color.Background.*`, `Color.Text.*`, `Color.Buttons.*`, `Color.Tag.*`, `Color.List.*`). For a new Figma color, add a color set in `Assets.xcassets/Colors/` and a token in that file. Use `Color(hex:)` only for one-off values that are not part of the palette.
-- Components: reuse `Components/` (`InlineLoadingView`, `InlineErrorView`, `IconTextField`, `RemoteCoffeeImage`) and existing feature rows/cards before creating new ones.
+- Components: reuse `Components/` (`InlineLoadingView`, `InlineErrorView`, `IconTextField`, `AppTextField`, `AppButton`, `RemoteCoffeeImage`) and existing feature rows/cards before creating new ones.
 - Assets: icons and images go in `Assets.xcassets/<Feature>/` with @2x and @3x. Remote coffee images stay as HTTPS URLs loaded with `RemoteCoffeeImage`, never bundled.
 - Navigation bars: `.blackNavigationBarStyle()`.
 - Split a screen into `<Screen>HeaderView`, `<Screen>BodyView`, `<Screen>FooterView` when the frame has clear sections, as Login, SignUp, CoffeeDetail, and PaymentMethods do.

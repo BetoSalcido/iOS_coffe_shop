@@ -139,7 +139,7 @@ Feature status row, any new decision, and a known gap you closed or opened. Keep
 - Never store a full card number or CVV. Payment methods persist `brand` + `last4` only.
 - Never read or print `CoffeeShop/Secrets.plist`, `Config/Secrets.xcconfig`, or `.env*`.
 - Colors come from `Color.Background`, `Color.Text`, `Color.Buttons`, `Color.Tag`, `Color.List`. Remote coffee images use `RemoteCoffeeImage`.
-- Reuse `InlineLoadingView`, `InlineErrorView`, `IconTextField` before adding a new component.
+- Reuse `InlineLoadingView`, `InlineErrorView`, `IconTextField`, `AppTextField`, and `AppButton` before adding a new component.
 - One logical change. Do not commit unless the user asks.
 
 ## Placeholders
