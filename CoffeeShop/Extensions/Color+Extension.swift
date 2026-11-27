@@ -141,5 +141,12 @@ extension Color {
         static let formIconFill = Color("DeliveryFormIconFill")
         static let searchBackground = Color("DeliverySearchBackground")
         static let searchText = Color("DeliverySearchTitle")
+        static let listItemActive = Color("DeliveryAddressItemActiveBackground")
+        static let listItemInactive = Color("DeliveryAddressItemInactiveBackground")
+        static let listItemBorderActive = Color("DeliveryAddressItemActiveBorder")
+        static let listItemBorderInactive = Color("DeliveryAddressItemInactiveBorder")
+        static let listItemTitle = Color("DelivearyListItemTitle")
+        static let listItemBodyText = Color("DelivearyListItemBody")
+        
     }
 }

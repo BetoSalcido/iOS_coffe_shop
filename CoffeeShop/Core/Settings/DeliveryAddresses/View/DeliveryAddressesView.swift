@@ -21,7 +21,7 @@ struct DeliveryAddressesView: View {
                 InlineLoadingView(message: "Loading Delivery Addresses…")
             case .failed(let string), .refreshFailed(let string):
                 InlineErrorView(
-                    title: "Couldn't load addresses",
+                    title: "Ups... Something wen't wrong",
                     message: string,
                     onRetry: { viewModel.handleRetryLoad() }
                 )
@@ -42,8 +42,19 @@ struct DeliveryAddressesView: View {
     
     @ViewBuilder
     private func detailContent(_ deliveryAddress: [DeliveryAddress]) -> some View {
-        ScrollView {
-            
+        DeliveryHeaderView()
+        ScrollView(.vertical, showsIndicators: false) {
+            LazyVStack(spacing: 16) {
+                ForEach(viewModel.addresses) { item in
+                    DeliveryAddressListItemView(data: item) {
+                        viewModel.handleSelectDefault(item)
+                    } onEditTap: {
+                        // TODO: Behavior will be added later.
+                    }
+
+                }
+            }
+            .padding(.top)
         }
     }
 }
