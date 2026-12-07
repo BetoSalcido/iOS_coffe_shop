@@ -19,6 +19,7 @@ final class DeliveryAddressesViewModel {
     private(set) var addresses: [DeliveryAddress] = []
     private(set) var loadState: LoadState = .loading
     private(set) var actionError: String?
+    var formRoute: DeliveryAddressFormMode?
 
     private let service: any DeliveryAddressesProviding
 
@@ -90,6 +91,14 @@ extension DeliveryAddressesViewModel {
         Task { await fetchAddresses(isRefresh: true) }
     }
 
+    func handleAddNewAddress() {
+        formRoute = .add
+    }
+
+    func handleEditAddress(_ address: DeliveryAddress) {
+        formRoute = .edit(address)
+    }
+
     func handleAddAddress(_ form: DeliveryAddressForm) {
         Task { await save(form: form, id: nil) }
     }
@@ -126,7 +135,4 @@ extension DeliveryAddressesViewModel {
         }
     }
     
-    func handleEmtpyState() {
-        print("Empty State Tapped")
-    }
 }

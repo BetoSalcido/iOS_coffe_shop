@@ -20,7 +20,7 @@ Last reviewed: 2026-11-24
 - Commits use Conventional Commits from 2026-11-02 on (see "Commits" in `AGENTS.md`). Earlier history uses plain sentences; do not rewrite it.
 - New features follow `.cursor/skills/feature-creation-skill/SKILL.md`. A screen starts from a Figma frame URL (`get_design_context`); the response is a visual reference, not code to paste. Fill **Feature notes** there when a decision is feature-specific and not yet a permanent rule.
 - Delivery Address assets live in `Assets.xcassets/Settings/DeliveryAddresses/`. Colors are `Color.Delivery` with a light and a dark value, same pattern as `Color.Payment`. The list screen and the add-address form use different palettes. Tab-bar icons stay on the existing tab assets.
-- Delivery addresses store `label`, `category` (`home`, `office`, `parents`, `family`), `street`, `details`, optional coordinates, and `is_default`. At most one default per user. `live` uses `DeliveryAddressesService`. `liveWithSupabase()` uses `RemoteDeliveryAddressesService`. The list and empty state are on screen. The add and edit form is not built.
+- Delivery addresses store `label`, `category` (`home`, `office`, `parents`, `family`), `street`, `details`, optional coordinates, and `is_default`. At most one default per user. `live` uses `DeliveryAddressesService`. `liveWithSupabase()` uses `RemoteDeliveryAddressesService`. Add and edit share `AddNewAddressView` through `formRoute: DeliveryAddressFormMode` on the list view model. The form UI is still a stub. Edit prefills `DeliveryAddressForm.editing`.
 
 ## Feature status
 
@@ -35,7 +35,7 @@ Last reviewed: 2026-11-24
 | Settings | `SettingsService` | None | Done |
 | Checkout | None | None | Placeholder, not reachable from navigation |
 | Edit Profile, Order History, Promos, Help Center | None | None | Placeholder views with empty view models |
-| Delivery Addresses | `DeliveryAddressesService` | `RemoteDeliveryAddressesService` | List, empty state, and default selection. Add and edit form is not built. |
+| Delivery Addresses | `DeliveryAddressesService` | `RemoteDeliveryAddressesService` | List, empty state, default selection, and push to add or edit via `DeliveryAddressFormMode`. The form UI is a stub. |
 
 ## Known gaps
 

@@ -8,11 +8,16 @@ import SwiftUI
 struct DeliveryAddressesView: View {
     @State private var viewModel: DeliveryAddressesViewModel
 
+    private let service: any DeliveryAddressesProviding
+
     init(service: any DeliveryAddressesProviding) {
+        self.service = service
         _viewModel = State(wrappedValue: DeliveryAddressesViewModel(service: service))
     }
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         Group {
             switch viewModel.loadState {
             case .loading:
@@ -27,7 +32,7 @@ struct DeliveryAddressesView: View {
                 )
             case .loaded where viewModel.addresses.isEmpty:
                 DeliveryEmptyStateView {
-                    viewModel.handleEmtpyState()
+                    viewModel.handleAddNewAddress()
                 }
             case .loaded, .refreshing:
                 detailContent(viewModel.addresses)
@@ -37,7 +42,15 @@ struct DeliveryAddressesView: View {
         .navigationTitle("Delivery Addresses")
         .navigationBarTitleDisplayMode(.inline)
         .blackNavigationBarStyle()
-        
+        .navigationDestination(item: $viewModel.formRoute) { mode in
+            AddNewAddressView(service: service, mode: mode)
+                .id(mode)
+        }
+        .onChange(of: viewModel.formRoute) { _, route in
+            if route == nil {
+                viewModel.handleRefresh()
+            }
+        }
     }
     
     @ViewBuilder
@@ -49,7 +62,7 @@ struct DeliveryAddressesView: View {
                     DeliveryAddressListItemView(data: item) {
                         viewModel.handleSelectDefault(item)
                     } onEditTap: {
-                        // TODO: Behavior will be added later.
+                        viewModel.handleEditAddress(item)
                     }
 
                 }
@@ -61,7 +74,7 @@ struct DeliveryAddressesView: View {
                   title: "Add New Address",
                   color: Color.Delivery.formButtonText,
                   background: Color.Delivery.button,
-                  onTap: {})
+                  onTap: { viewModel.handleAddNewAddress() })
         .padding(.horizontal)
         .padding(.bottom, 20)
     }

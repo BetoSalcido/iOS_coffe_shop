@@ -158,6 +158,7 @@ After three seconds, `RootView` asks `auth` whether a session exists and whether
 | Settings | `viewModel.selectedRoute: SettingAction` | Edit Profile, Payment Methods, Order History, Delivery Addresses, Promos, Help Center |
 | Settings | `viewModel.showLoginSheet` | `LoginView` sheet |
 | Payment Methods | `formRoute: PaymentMethodFormMode` (`.add` or `.edit`) | `PaymentMethodFormView` |
+| Delivery Addresses | `formRoute: DeliveryAddressFormMode` (`.add` or `.edit`) | `AddNewAddressView` |
 
 `SettingAction.login` is not pushed. `handleSettingSelection` opens the sheet instead. Logout stays on Settings and reloads the list.
 
