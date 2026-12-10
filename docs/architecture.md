@@ -392,4 +392,4 @@ Every screen view has a `#Preview`. Rules:
 
 Shared pieces (`InlineLoadingView`, `InlineErrorView`, `IconTextField`, `AppTextField`, `AppButton`, `RemoteCoffeeImage`, catalog cards, order rows, settings rows) have their own previews and should keep them when their layout changes.
 
-`AppButton` is the full-width title button. The screen passes `Color` tokens for the title, the fill, and an optional stroke, plus an asset name when the button has an icon. The fill stays inside the label so the whole bar is tappable. `AppTextField` remains the shared typed-input field; it does not draw its own border.
+`AppButton` is the full-width title button. The screen passes `Color` tokens for the title, the fill, and an optional stroke, plus an asset name when the button has an icon. The fill stays inside the label so the whole bar is tappable. `AppTextField` remains the shared typed-input field. `borderColor` draws its stroke when the screen passes a color.

@@ -11,6 +11,10 @@ enum DeliveryAddressesError: LocalizedError {
     case invalidLabel
     case invalidStreet
     case invalidDetails
+    case invalidZipCode
+    case invalidCity
+    case invalidState
+    case invalidInstructions
     case invalidCoordinates
 
     var errorDescription: String? {
@@ -25,6 +29,14 @@ enum DeliveryAddressesError: LocalizedError {
             return "Enter a street address."
         case .invalidDetails:
             return "Address details are too long."
+        case .invalidZipCode:
+            return "The postal code is too long."
+        case .invalidCity:
+            return "The city name is too long."
+        case .invalidState:
+            return "The state name is too long."
+        case .invalidInstructions:
+            return "The delivery instructions are too long."
         case .invalidCoordinates:
             return "The map pin is not a valid location."
         }

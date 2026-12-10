@@ -35,6 +35,10 @@ final class DeliveryAddressesService: DeliveryAddressesProviding {
                 category: form.category,
                 street: form.trimmedStreet,
                 details: form.trimmedDetails,
+                zipCode: form.trimmedZipCode,
+                city: form.trimmedCity,
+                state: form.trimmedState,
+                instructions: form.trimmedInstructions,
                 latitude: form.latitude,
                 longitude: form.longitude,
                 isDefault: form.setAsDefault || addresses.isEmpty
@@ -58,6 +62,10 @@ final class DeliveryAddressesService: DeliveryAddressesProviding {
             category: form.category,
             street: form.trimmedStreet,
             details: form.trimmedDetails,
+            zipCode: form.trimmedZipCode,
+            city: form.trimmedCity,
+            state: form.trimmedState,
+            instructions: form.trimmedInstructions,
             latitude: form.latitude,
             longitude: form.longitude,
             isDefault: form.setAsDefault

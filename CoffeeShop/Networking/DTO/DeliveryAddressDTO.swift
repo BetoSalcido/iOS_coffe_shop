@@ -12,6 +12,10 @@ struct DeliveryAddressDTO: Decodable {
     let category: String
     let street: String
     let details: String
+    let zipCode: String
+    let city: String
+    let state: String
+    let instructions: String
     let latitude: Double?
     let longitude: Double?
     let isDefault: Bool
@@ -23,6 +27,10 @@ struct DeliveryAddressInsertDTO: Encodable {
     let category: String
     let street: String
     let details: String
+    let zipCode: String
+    let city: String
+    let state: String
+    let instructions: String
     let latitude: Double?
     let longitude: Double?
     let isDefault: Bool
@@ -33,6 +41,10 @@ struct DeliveryAddressInsertDTO: Encodable {
         case category
         case street
         case details
+        case zipCode = "zip_code"
+        case city
+        case state
+        case instructions
         case latitude
         case longitude
         case isDefault = "is_default"
@@ -44,6 +56,10 @@ struct DeliveryAddressUpdateDTO: Encodable {
     let category: String
     let street: String
     let details: String
+    let zipCode: String
+    let city: String
+    let state: String
+    let instructions: String
     let latitude: Double?
     let longitude: Double?
     let isDefault: Bool
@@ -53,6 +69,10 @@ struct DeliveryAddressUpdateDTO: Encodable {
         case category
         case street
         case details
+        case zipCode = "zip_code"
+        case city
+        case state
+        case instructions
         case latitude
         case longitude
         case isDefault = "is_default"
@@ -76,6 +96,10 @@ extension DeliveryAddressDTO {
             category: DeliveryAddressCategory(rawValue: category) ?? .home,
             street: street,
             details: details,
+            zipCode: zipCode,
+            city: city,
+            state: state,
+            instructions: instructions,
             latitude: latitude,
             longitude: longitude,
             isDefault: isDefault

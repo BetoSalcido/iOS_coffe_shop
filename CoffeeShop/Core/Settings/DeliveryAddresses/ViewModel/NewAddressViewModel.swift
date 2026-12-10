@@ -17,7 +17,8 @@ final class NewAddressViewModel {
     }
 
     let mode: DeliveryAddressFormMode
-    private(set) var userAddress: DeliveryAddressForm
+    var userAddress: DeliveryAddressForm
+    private(set) var categoryList: [DeliveryAddressCategoryItem] = []
     private(set) var loadState: LoadState = .loading
     private(set) var actionError: String?
 
@@ -35,16 +36,41 @@ final class NewAddressViewModel {
         case .edit(let address):
             userAddress = .editing(address)
         }
+        
+        load()
     }
 }
 
 // MARK: - Private Methods
 private extension NewAddressViewModel {
-    
+
+    /// Home, office, family, parents. The form's category is the active tag.
+    static let categoryOrder: [DeliveryAddressCategory] = [.home, .office, .family, .parents]
+
+    func load() {
+        refreshCategoryList()
+        loadState = .loaded
+    }
+
+    func refreshCategoryList() {
+        categoryList = Self.categoryOrder.map { category in
+            DeliveryAddressCategoryItem(
+                id: category.rawValue,
+                isActive: category == userAddress.category,
+                category: category
+            )
+        }
+    }
 
 }
 
 // MARK: - Public Methods
 extension NewAddressViewModel {
+
+    func handleSelectCategory(_ category: DeliveryAddressCategory) {
+        guard userAddress.category != category else { return }
+        userAddress.category = category
+        refreshCategoryList()
+    }
 
 }

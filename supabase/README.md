@@ -19,6 +19,7 @@ SQL migrations for the iOS app.
 | 10 | `010_payment_methods_seed.sql` | auth + 009 | Demo cards for a signed-in user (replace email) |
 | 11 | `011_delivery_addresses.sql` | auth | Saved delivery addresses (`is_default`, one per user) |
 | 12 | `012_delivery_addresses_seed.sql` | auth + 011 | Demo addresses for a signed-in user (replace email) |
+| 13 | `013_delivery_addresses_location.sql` | 012 | `zip_code`, `city`, `state`, `instructions`; fills the three demo rows |
 
 **Auth in Supabase:** you do **not** create `auth.users` manually. Supabase Auth creates it when the project is created. You only add **`public.profiles`** for app data (name, `is_pro`, etc.).
 
@@ -256,21 +257,25 @@ Authenticated users save destinations in `public.delivery_addresses`.
 | `category` | `home` / `office` / `parents` / `family` |
 | `street` | Primary address line |
 | `details` | Apartment, floor, or notes. Empty string when unused |
+| `zip_code` | Postal code. Empty string when unknown |
+| `city` | City or municipality. Empty string when unknown |
+| `state` | State or region. Empty string when unknown |
+| `instructions` | Drop-off notes for the courier. Empty string when unused |
 | `latitude` / `longitude` | Optional map pin. Both are set, or both are null |
 | `is_default` | At most one default per user (unique partial index) |
 
 ### PostgREST
 
 ```
-GET    /rest/v1/delivery_addresses?select=id,label,category,street,details,latitude,longitude,is_default&user_id=eq.{user_uuid}&order=is_default.desc,created_at.desc
+GET    /rest/v1/delivery_addresses?select=id,label,category,street,details,zip_code,city,state,instructions,latitude,longitude,is_default&user_id=eq.{user_uuid}&order=is_default.desc,created_at.desc
 POST   /rest/v1/delivery_addresses
-       { "user_id", "label", "category", "street", "details", "latitude", "longitude", "is_default" }
+       { "user_id", "label", "category", "street", "details", "zip_code", "city", "state", "instructions", "latitude", "longitude", "is_default" }
 PATCH  /rest/v1/delivery_addresses?user_id=eq.{user_uuid}&is_default=eq.true
        { "is_default": false }   -- clear current default before setting a new one
 PATCH  /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
        { "is_default": true }
 PATCH  /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
-       { "label", "category", "street", "details", "latitude", "longitude", "is_default" }
+       { "label", "category", "street", "details", "zip_code", "city", "state", "instructions", "latitude", "longitude", "is_default" }
 DELETE /rest/v1/delivery_addresses?id=eq.{address_uuid}&user_id=eq.{user_uuid}
 ```
 
@@ -293,6 +298,14 @@ Inserts 3 addresses (same IDs as `DeveloperPreview`):
 | Parents | parents | no |
 
 Then in the app use `AppServiceProvider.liveWithSupabase()` while logged in. The list UI is not built yet; the remote service is `RemoteDeliveryAddressesService`.
+
+**Existing database:** run **`013_delivery_addresses_location.sql`** after `012`. It adds `zip_code`, `city`, `state`, and `instructions`, then fills the three demo rows:
+
+| Label | City | State | ZIP | Instructions |
+|-------|------|-------|-----|--------------|
+| Home | San Francisco | CA | 94105 | Ring the doorbell |
+| Office | San Francisco | CA | 94105 | Call when you arrive |
+| Parents | Oakland | CA | 94607 | |
 
 ## 5. Orders (next)
 

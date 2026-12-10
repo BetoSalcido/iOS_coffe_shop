@@ -147,6 +147,10 @@ extension Color {
         static let listItemBorderInactive = Color("DeliveryAddressItemInactiveBorder")
         static let listItemTitle = Color("DelivearyListItemTitle")
         static let listItemBodyText = Color("DelivearyListItemBody")
+        static let tagActiveText = Color("DeliveryTagActiveText")
+        static let tagInactiveText = Color("DeliveryTagInactiveText")
+        static let tagActiveBackground = Color("DeliveryTagActiveBackground")
+        static let tagInactiveBackground = Color("DeliveryTagInactiveBackground")
         
     }
 }

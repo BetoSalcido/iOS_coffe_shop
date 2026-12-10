@@ -38,6 +38,10 @@ final class RemoteDeliveryAddressesService: DeliveryAddressesProviding {
             category: form.category.rawValue,
             street: form.trimmedStreet,
             details: form.trimmedDetails,
+            zipCode: form.trimmedZipCode,
+            city: form.trimmedCity,
+            state: form.trimmedState,
+            instructions: form.trimmedInstructions,
             latitude: form.latitude,
             longitude: form.longitude,
             isDefault: form.setAsDefault
@@ -58,6 +62,10 @@ final class RemoteDeliveryAddressesService: DeliveryAddressesProviding {
             category: form.category.rawValue,
             street: form.trimmedStreet,
             details: form.trimmedDetails,
+            zipCode: form.trimmedZipCode,
+            city: form.trimmedCity,
+            state: form.trimmedState,
+            instructions: form.trimmedInstructions,
             latitude: form.latitude,
             longitude: form.longitude,
             isDefault: form.setAsDefault

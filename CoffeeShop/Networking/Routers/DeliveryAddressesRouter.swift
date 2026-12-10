@@ -37,7 +37,7 @@ enum DeliveryAddressesRouter: URLRequestConvertible {
             components?.queryItems = [
                 URLQueryItem(
                     name: "select",
-                    value: "id,label,category,street,details,latitude,longitude,is_default"
+                    value: "id,label,category,street,details,zip_code,city,state,instructions,latitude,longitude,is_default"
                 ),
                 URLQueryItem(name: "user_id", value: "eq.\(userId)"),
                 URLQueryItem(name: "order", value: "is_default.desc,created_at.desc"),
